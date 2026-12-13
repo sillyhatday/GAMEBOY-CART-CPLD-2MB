@@ -1,8 +1,10 @@
-## Programming Atmel parts (DRAFT)
+## Programming Atmel & Altera parts with OpenOCD (DRAFT)
 
-The Atmel parts take more work to get running than the Altera ones, so I'll document it as best I can.
+The Atmel parts take more work to get running than the Altera ones, so I'll document it as best I can. You can also program the Altera parts this way.
 
 Quartus Programmer can't program Atmel parts. Instead I use `OpenOCD`, a command-line program. It is powerful but far from user friendly, with a lot of options to set. To keep things simple, you put the options needed into a small config file, `prog.cfg`, which is set out below.
+
+I would suggest this option for programming over others. Once you have figured it out, it's simple to use. It can program all the devices and you don't need to download outdated software. Not only that, this works on Linux and Windows.
 
 >[!IMPORTANT]
 >Check which part you have. The **ATF1502ASV** is the 3.3V part (JTAG ID `0x0151203F`) and the **ATF1502AS** is the 5V part (JTAG ID `0x0150203F`). They need different SVF files. I had been using the ATF1502ASV without realising, and edited the ID in the SVF file by hand to make it match. With the right part and its matching SVF file, that isn't needed.
@@ -38,7 +40,7 @@ Keep the jumper wires short, under about 15cm.
 ### Software
 
 >[!TIP]
->I suggest using Windows rather than Linux. On Linux I had trouble talking to the FT232H because something else was holding the device. I think it was `brltty`, which grabs some USB serial adapters, but I gave up solving it. Removing `brltty` may fix it if you want to try.
+>The process for programming Altera parts is the same, just put the right ID in the config file.
 
 1. Download OpenOCD.
 2. Put it in a short folder path such as `C:\openocd`, which makes the command line easier.
@@ -85,6 +87,10 @@ Change two lines to match your chip and firmware:
 | ATF1502ASV | 3.3V | `0x0151203f` |
 | ATF1504AS  | 5V   | `0x0150403f` |
 | ATF1504ASV | 3.3V | `0x0151403f` |
+| EPM3032A   | 5V   | `0x170320dd` |
+| EPM3064A   | 3.3V | `0x170640dd` |
+| EPM7032S   | 5V   | `0x070320dd` |
+| EPM7064S   | 5V   | `0x070640dd` |
 
 Leave the other lines as they are:
 
