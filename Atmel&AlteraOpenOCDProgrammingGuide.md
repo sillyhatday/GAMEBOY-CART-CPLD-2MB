@@ -52,12 +52,12 @@ Keep the jumper wires short, under about 15cm.
 The SVF files are named after the chip, the mapper type, the board and the version:
 
 ```
-GB_CPLD_1502ASV_MBC5_2MB_SRAM_V4.0.svf
-        |       |        |    |
-        chip    mapper   board version
+1502ASV_MBC5_2MB_SRAM_V4.0.svf
+|       |      |   |     |
+chip   mapper size board version
 ```
 
-- **Chip:** `1502AS`, `1502ASV`, `1504AS` or `1504ASV`. It must match the part on your board exactly.
+- **Chip:** `3064A`, `3032A`, `7032S`, `7064S`, `1502AS`, `1502ASV`, `1504AS` or `1504ASV`. It must match the part on your board exactly.
 - **Mapper:** `MBC5` (V4.0) is a straight MBC5. `MBC_HYBRID` (V4.1) also runs MBC1 games.
 - **Board:** `SRAM` or `FRAM`, matching the save chip on your cart.
 
