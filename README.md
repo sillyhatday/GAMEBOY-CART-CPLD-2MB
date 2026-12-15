@@ -14,11 +14,11 @@ The newest update has been done with the help of AI. I just wanted to get this t
 Some reasons to build this project are:
 
 	+ No need for sourcing a donor cartridge
-	+ Multi MBC compatibility (removed in newest release)
+	+ Multi MBC compatibility
 	+ Cheaper to build vs a donor cart (initially not, more made, more saved)
 
 >[!IMPORTANT]
-> In the newest firmware, MBC1 compatibility mode is removed! This project is designed with MBC5 functionality as the main priority. Compatibility with MBC1 is added on top, therefore, compatibility is not guaranteed. Super Mario Land 2 & Zelda: Link's Awakening work here, where they have issues running on a normal MBC5 chip. However, Donkey Kong Land does not work.
+> In firmware V4.0.0, MBC1 compatibility mode is removed! This project is designed with MBC5 functionality as the main priority. Compatibility with MBC1 is added on top, therefore, compatibility is not guaranteed. Super Mario Land 2, Zelda: Link's Awakening & Donkey Kong Land have issues on MBC5. For some MBC1 compatibility, use firmware V4.1.0.
 
 >[!NOTE]
 >For updates, see towards the end of the readme
@@ -52,17 +52,19 @@ Some reasons to build this project are:
 	* (Optional) JTAG adaptor PCB
 	* Altera USB Blaster or FT232 for JTAG (cheap clones work)
 	* Windows PC with Quartus II Programmer, Quartus II Web Edition or OpenOCD
+	* Linux PC with OpenOCD
+	* USB Blaster or FT232 for programming
 	* GBxCart and related software
- 	* Modified Gameboy cart shell or (optional) 3D printed Game Gear cart adaptor
+ 	* Modified Gameboy cart shell or (optional) 3D printed Game Gear cart adapter
 	* Equipment to solder tiny SMD components
 	* Skills to solder tiny SMD components reliably
 
 ## 🔌 CPLD Information
 
 >[!TIP]
->Information on chosing a CPLD <br>
+>Information on chosing a CPLD.  <br>
 >[ALTERA PROGRAMMING GUIDE](AlteraProgrammingGuide.md) <br>
->[ATMEL PROGRAMMING GUIDE](AtmelProgrammingGuide.md) <br>
+>[ATMEL & ALTERA PROGRAMMING GUIDE](Atmel&AlteraOpenOCDProgrammingGuide.md) <br>
 >[CPLD POWER USAGE](CartPowerUse.md) <br>
 
 Prices vary, these are typical.
@@ -72,16 +74,20 @@ Prices vary, these are typical.
 | 3032A: | €1.16 | Aliexpress |
 | 3064A: | €1.60 | Aliexpress |
 | 7032S: | €1.85 | Aliexpress |
-| 1504A: | €1.97 | Mouser |
+| 1504ASV: | €1.97 | Mouser |
 
 Depending on the model, the AP2127K-3.3TRG1 may not be needed.
 
-| Model | AP2127K | Jumper |
-| ----- | ------- | ------ |
-| 3032A | YES | NO |
-| 3064A | YES | NO |
-| 7032S | NO | YES |
-| 1502A | NO | YES |
+| Model | AP2127K |
+| ----- | ------- |
+| 3032A | YES |
+| 3064A | YES |
+| 7032S | NO |
+| 7064S | NO |
+| 1502ASV | YES |
+| 1502AS | NO |
+| 1504ASV | YES |
+| 1504AS | NO |
 
 ## 🟦 Parts List
 
@@ -124,9 +130,9 @@ Depending on the model, the AP2127K-3.3TRG1 may not be needed.
 | Res 130K | 0603 | 1 |
 | Bat Holder | AliExp | 1 |
 
-**Other alternatives include, but are not limited to: AS6C6256, CY62256, R1LP5256. <br>
-***EPM3064A, EPM3032A, EPM7064S, EPM7032S, ATF1504A or ATF1502A. <br>
-****See CPLD info*
+*Other alternatives include, but are not limited to: AS6C62256, CY62256, R1LP5256. <br>
+**EPM3064A, EPM3032A, EPM7064S, EPM7032S, ATF1504AS, ATF1504ASV, ATF1502AS or ATF1502ASV. <br>
+***See CPLD info*
 
 ### JTAG Adaptor
 
@@ -161,8 +167,7 @@ I have finally got this finished, done and reliable. I mean to say I have access
 
 If you don't like AI, you can use the older firmware versions that work fine with the exception that sometimes programming the FRAM over FlashGBX can fail on some carts.
 
-I've uploaded the source code and programming files for the Altera parts. I intend to support the Atmel parts soon enough when I design and build a decent connection method to program them. I have previously
-been using the wrong Atmel part. I had a 3.3v variant and not the required 5v version. I will do testing with the part running at 3.3v and also get the correct 5v version.
+For now Atmel parts are supported, there is not a decent jig yet for programming them like the Altera parts. I'm working on that. PCBs will be ordered when a new FRAM version has been tested.
 
 From what I gather, some issues with the original code are as follows:
 
@@ -179,7 +184,7 @@ From what I gather, some issues with the original code are as follows:
 | Version | Status | Notes |
 | ------- | ------ | ----- |
 | V1.0.0  | Initial | Original code from Alex's blog |
-| V1.0.1  | Fix | Removed internal FRAM chip select logic to lower cartridge power consumption 1 to 3% |
+| V1.1.0  | Fix | Removed internal FRAM chip select logic to lower cartridge power consumption 1 to 3% |
 | V2.0.0  | Fix | Changed project compiler settings to lower cartridge power consumption 36 to 41% |
 | V3.0.0  | Old | AI helper to teach me and structure code better. Use of macro cells more efficient. Logic split into smaller sections. More reliable, cleaner code, better output waveforms (I need to confirm that). |
 | V4.0.0  | Current | AI completely rewrote it from scratch, fixed all issues and I learned a little about using a CPLD. |
@@ -197,7 +202,7 @@ From what I gather, some issues with the original code are as follows:
 🖇️ Bytendo Mods GitHub: https://github.com/bytendomods <br>
 🐭 Bucket Mouse: https://github.com/Bucket-Mouse <br>
 🛒 Natalie Shop: https://nataliethenerd.com/ <br>
-🤓 Natalie GitHub: https://github.com/natalie-lang/natalie <br>
+🤓 Natalie GitHub: https://github.com/nataliethenerd <br>
 
 Thanks to Xukkorz, Drew, Jamo, Alex, Deceptive Thinker, Natalie the Nerd & anyone else who I may have forgotten.
 
