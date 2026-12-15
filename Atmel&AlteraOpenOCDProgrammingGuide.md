@@ -52,16 +52,14 @@ Keep the jumper wires short, under about 15cm.
 The SVF files are named after the chip, the mapper type, the board and the version:
 
 ```
-1502ASV_MBC5_2MB_SRAM_V4.0.svf
-|       |      |   |     |
-chip   mapper size board version
+MBC5 2MB SRAM 3032A V4.0.0.svf
+|      |    |      |     |
+mapper ROM  type CPLD  version
 ```
 
 - **Chip:** `3064A`, `3032A`, `7032S`, `7064S`, `1502AS`, `1502ASV`, `1504AS` or `1504ASV`. It must match the part on your board exactly.
 - **Mapper:** `MBC5` (V4.0) is a straight MBC5. `MBC_HYBRID` (V4.1) also runs MBC1 games.
 - **Board:** `SRAM` or `FRAM`, matching the save chip on your cart.
-
-The `JED` folders hold the same firmware in JEDEC format. OpenOCD doesn't need them.
 
 ### Making prog.cfg
 
@@ -72,14 +70,16 @@ transport select jtag
 adapter speed 100
 jtag newtap cpld tap -irlen 10 -expected-id 0x0151203f
 init
-svf -tap cpld.tap -progress GB_CPLD_1502ASV_MBC5_2MB_SRAM_V4.0.svf
+svf -tap cpld.tap -progress "Real File Name Here.svf"
 shutdown
 ```
 
 Change two lines to match your chip and firmware:
 
-- **`-expected-id`** is the JTAG ID of your chip, from the table below. OpenOCD checks it before programming, so it stops if the wrong chip is connected.
-- **The `svf` line** is the name of the SVF file you copied into the `bin` folder.
+- **`-expected-id`** is the JTAG ID of your chip. Select the correct ID from the table below. OpenOCD checks it before programming, so it stops if the wrong chip is connected.
+- **The `svf` line** is the name of the SVF file you copied into the `bin` folder. Type its name here exactly.
+
+Should you have multiple files for different CPLDs, you can rename `prog.cfg` to `Real Name Here.cfg` and use the `-f` flag to force the use of the chosen file.
 
 | Chip | Voltage | `-expected-id` |
 | ---- | ------- | -------------- |
@@ -87,7 +87,7 @@ Change two lines to match your chip and firmware:
 | ATF1502ASV | 3.3V | `0x0151203f` |
 | ATF1504AS  | 5V   | `0x0150403f` |
 | ATF1504ASV | 3.3V | `0x0151403f` |
-| EPM3032A   | 5V   | `0x170320dd` |
+| EPM3032A   | 3.3V  | `0x170320dd` |
 | EPM3064A   | 3.3V | `0x170640dd` |
 | EPM7032S   | 5V   | `0x070320dd` |
 | EPM7064S   | 5V   | `0x070640dd` |
@@ -97,7 +97,7 @@ Leave the other lines as they are:
 - **`-irlen 10`** is the chip's real instruction length, which the SVF files use. The `irlen 3` in the scan's warning below is only OpenOCD's guess.
 - **`adapter speed 100`** is 100 kHz, gentle enough for most FT232H clones. If you get errors, lower it, down to `5` if needed. It just takes longer.
 
-### Check OpenOCD can see the CPLD
+### Check OpenOCD can see the CPLD (Windows)
 
 Insert the cart into the powered adaptor, wire the FT232H to the breakout points as above, and plug the FT232H into the PC.
 
@@ -134,7 +134,7 @@ If no device is found, install the driver below and run the scan again.
 >[!NOTE]
 >**Installing the driver:** download Zadig from https://zadig.akeo.ie/. In the Options menu, choose List All Devices. Select your FT232H device, choose `libusbK` as the driver and install it. It can take a while. A reboot shouldn't be needed, but try one if the scan still fails.
 
-### Program the CPLD
+### Program the CPLD (Windows)
 
 Once the scan finds the CPLD, run:
 
@@ -148,3 +148,7 @@ It has worked when the counter reaches the end and OpenOCD shuts down with no `T
 
 >[!TIP]
 >If you get an ID mismatch error, the chip doesn't match the ID in `prog.cfg` or the SVF file. Check the part number printed on the chip, then use the matching `-expected-id` and SVF file. An ATF1502AS and an ATF1502ASV need different files.
+
+## Linux
+
+The process is exactly the same as on Windows. No changes. Just use terminal and any exe references.
