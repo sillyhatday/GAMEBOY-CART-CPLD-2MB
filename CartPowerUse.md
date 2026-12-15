@@ -150,7 +150,7 @@
 | Average              | ----    | ----    | 46.0*   | 45.9**  | ----    | ----    |
 
 >[!NOTE]
->**V3.0 Buggy and strange flashing behaviour* <br>
+>**V2.0 Buggy and strange flashing behaviour* <br>
 >***V3.0 RAM refuses to flash properly under sustained writes* <br>
 
 ## Atmel ATF1502ASV (CORE @ 3.3V):
@@ -243,18 +243,18 @@ The big surprise is the Atmel ATF1502ASV. My first results had its core wrongly 
 
 The 3064A beats the 3032A on the power test (16.8 vs 19.8mA at 1x) and idles about 4mA lower, even though it is the bigger chip. MAX3000 power depends on how much of the chip the design uses, not on its size, and the same firmware fits differently on each part. The fitter likely was able to use more of the chip space on the larger one to make it more efficient. Where as the smaller chip, there may be a lot of shared elements or less efficient routing due to chip size limits.
 
-| CPLD (V4.0.0) | Pokemon avg | Power test 1x avg | Power test 2x avg | Idle |
-| ------------- | ----------- | ----------------- | ----------------- | ---- |
-| ATF1502ASV (3.3V core) | 16.0 | 14.4 | 16.6 | 0.064 |
-| EPM3064A      | 20.8 *      | 16.8              | 20.0              | 9.4  |
-| EPM3032A      | 20.0        | 19.8              | 22.9              | 13.5 |
-| EPM7032S      | 24.8        | 25.0              | 28.0              | 18.0 |
+| CPLD (V4.0.0)          | Pokemon avg | Power test 1x avg | Power test 2x avg | Idle |
+| ---------------------- | ----------- | ----------------- | ----------------- | ---- |
+| ATF1502ASV (3.3V core) |  16.0       | 14.4              | 16.6             | 0.064 |
+| EPM3064A               | 20.8 *      | 16.8              | 20.0              | 9.4  |
+| EPM3032A               | 20.0        | 19.8              | 22.9              | 13.5 |
+| EPM7032S               | 24.8        | 25.0              | 28.0              | 18.0 |
 
 >[!NOTE]
 >\* The 3064A Pokemon V4.0.0 readings are being re-measured due to being sus.
 
 On power alone the ATF1502ASV is the winner, and it is the only one still readily available. It is still the most expensive and harder to program.
-The best all-rounder is the 3032A: low power and the cheapest to buy. The 3064A is close behind and slightly better on the power test. The 7032S uses the most power at V4.0.0, but it is an older 5V part so it is to be expected. It's not to be overlooked as it works well. It is the harder to find part though, so this shouldn't be prime pickings.
+The best all-rounder is the 3032A: low power and the cheapest to buy. The 3064A is close behind and slightly better on the power test. The 7032S uses the most power at V4.0.0, but it is an older 5V part so it is expected. It's not to be overlooked as it works well, though it is the harder to find part, so this shouldn't be prime pickings.
 
 I'd rank them in this order (based on the ones I have tried):
 
