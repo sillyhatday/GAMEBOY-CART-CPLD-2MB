@@ -1,8 +1,5 @@
 # GAMEBOY-MBC5-CPLD-2MB
 
->[!WARNING]
->Current circuit board revision does not include support for the MAX7000 or ATF150x CPLD without bodges.
-
 ## Introduction:
 
 This is my take of a CPLD based flash cart for the Gameboy.
@@ -35,6 +32,8 @@ Some reasons to build this project are:
 	- Fix all bugs with FRAM. Flash GBX now works reliably (Atmel devices to do).
 	- Some issues with SRAM in FlashGBX with Atmel 1502A. Check hardware over & adjust SVF export settings. (I had the wrong part).
 	- Test flashing the correct Atmel chips in circuit
+	- Move FRAM chip select glue logic into software.
+	- Update PCB to include solder jumper for different CPLD families.
 
 ### :yellow_circle: In Progress
 
@@ -42,9 +41,7 @@ Some reasons to build this project are:
 
 ### :white_circle: To Do
 
-	- Move FRAM chip select glue logic into software.
 	- Design some hardware to flash Atmel chips in circuit
-	- Update PCB to include solder jumper for different CPLD families.
 
 ## 🟨 Prerequisites
 
@@ -151,11 +148,16 @@ Depending on the model, the AP2127K-3.3TRG1 may not be needed.
 
 <img width="760" height="532" alt="cpldfram3" src="https://github.com/user-attachments/assets/41530c03-686e-400e-816a-e2e53a2379e0" />
 
-<img width="817" height="894" alt="CPLDcartcomp" src="https://github.com/user-attachments/assets/bdbadce4-4fd0-4a40-a44a-f138d2c1ebd6" />
+<img width="690" height="785" alt="new fram" src="https://github.com/user-attachments/assets/b81f0fab-dd4b-4892-a4a0-4e8ab83f6410" />
+
+<img width="768" height="900" alt="new fram old sram" src="https://github.com/user-attachments/assets/28c33c81-f5b4-4a45-94b2-1191b8d46bab" />
 
 <img width="518" height="533" alt="cpldfram2" src="https://github.com/user-attachments/assets/77461c35-323b-4296-aec4-04a6360b78a8" />
 
 **Different CPLD** <br>
+
+<img width="774" height="339" alt="new cplds" src="https://github.com/user-attachments/assets/8c3c902f-b543-4d6d-84d0-70d8a9ae34af" />
+
 <img width="750" height="725" alt="CPLDcartclose" src="https://github.com/user-attachments/assets/519aafab-0ec3-47fe-abc3-09b49094288e" />
 
 **Original Prototype** <br>
