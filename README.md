@@ -163,7 +163,21 @@ Depending on the model, the AP2127K-3.3TRG1 may not be needed.
 **Original Prototype** <br>
 <img width="734" height="637" alt="Prototype3064A" src="https://github.com/user-attachments/assets/b9e41937-1537-47e6-a22d-27dc9e45a5e8" />
 
-## Update November 2026
+## Update December 2026
+
+Big update on the project. Since learning more about how these fancy programmable chips work, I've updated some things. There are still a few things I want to adjust but they are just visual at this point. I'd like to remove the footprint for the external chip select logic and adjust a flood fill slightly.
+
+- Reconfigured the IO around the whole chip. The chip now makes use of the global clock pins to using less macro cells and better bus timing (WR & CLK).
+
+- External FRAM chip select logic is now done in software, with the system clock on global input 2.
+
+- One firmware version for both FRAM and SRAM versions (I regret changing pin out between versions before). There shouldn't be any problems gating the chip select with clock for SRAM too.
+
+- 4MB support out the box, no configuration required, just place the desired chip on the PCB. 2MB and 4MB tested so far, I can't see why 1MB or smaller wouldn't work.
+
+- Jumpers to configure CPLD core voltage based on the part used. Jumper to bypass the external chip select logic.
+
+### Previous Update:
 
 I have finally got this finished, done and reliable. I mean to say I have access to a paid AI model that did it first try in 5 minutes. I was never going to learn enough about CPLD programming to do this myself, so I threw in the towel.
 
