@@ -15,7 +15,7 @@ Some reasons to build this project are:
 	+ Cheaper to build vs a donor cart (initially not, more made, more saved)
 
 >[!IMPORTANT]
-> In firmware V4.0.0, MBC1 compatibility mode is removed! This project is designed with MBC5 functionality as the main priority. Compatibility with MBC1 is added on top, therefore, compatibility is not guaranteed. Super Mario Land 2, Zelda: Link's Awakening & Donkey Kong Land have issues on MBC5. For some MBC1 compatibility, use firmware V4.1.0.
+> This project is designed with MBC5 functionality as the main priority. Compatibility with MBC1 is added on top, therefore, compatibility is not guaranteed. Super Mario Land 2, Zelda: Link's Awakening & Donkey Kong Land have issues on MBC5. For some MBC1 compatibility, use firmware VX.1.0.
 
 >[!NOTE]
 >For updates, see towards the end of the readme
@@ -42,6 +42,7 @@ Some reasons to build this project are:
 ### :white_circle: To Do
 
 	- Design some hardware to flash Atmel chips in circuit
+	- GUI layer for OpenOCD
 
 ## 🟨 Prerequisites
 
